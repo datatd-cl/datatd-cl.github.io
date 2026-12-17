@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#072b50">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-JTUHYO7kZD0MKM4XzkcRfKY5OUC2oNVSi0RM32CvClM='; img-src data: blob:; connect-src https://fqjfurxxgroxkpdyadlj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-idwvZD7cRcTixS23L3gVJaYd5ZqDgqEC2SX+yDQIYSA='; img-src data: blob:; connect-src https://fqjfurxxgroxkpdyadlj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Tuyển dụng · THACO Chu Lai</title>
 <style>:root{--navy:#092e54;--blue:#075cab;--line:#dae3ed;--ink:#142f4a;--muted:#526980;--bg:#f3f6fa;--p:clamp(16px,3.7vw,64px);font:15px/1.48 Arial,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body,h1,h2,h3,p,dl,dd{margin:0}body:has(dialog[open]){overflow:hidden}[hidden]{display:none!important}a{color:var(--blue);text-decoration:none}button,select,input{font:inherit;color:inherit;background:#fff;min-width:0}button,select,a{cursor:pointer}button,select,input{border:1px solid #cdd9e5;border-radius:8px}button,select{min-height:40px;padding:8px 12px}button:hover,select:hover{border-color:#91b6d8;background:#f2f8ff}button:disabled{opacity:.48;cursor:default}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #13b1b8;outline-offset:2px}
@@ -344,7 +344,7 @@ body.dark #results tr.recent{background:#104341}
    <span class="label">THACO CHU LAI</span>
    <h1>Cổng tuyển dụng</h1>
    <p>Chọn hệ thống để tiếp tục.</p>
-   <a class="entry mainlink" id="internal103" href="https://script.google.com/macros/s/AKfycbyUeAc95D5l-K0MC7yViifgtVMkDDV8JnZkF4uoWUaiIwXPxDiZYPYXogtySEzV0fcZkQ/exec"><svg><use href="#people"/></svg><span><strong>V104 · Dữ liệu nội bộ</strong><small>Đăng nhập Google để làm việc với hai bảng tính</small></span><svg><use href="#arrow"/></svg></a><a href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" class="entry legacy"><svg><use href="#people"/></svg><span><strong>Hệ thống V95</strong><small>Tiếp tục trên phiên bản cũ</small></span><svg><use href="#arrow"/></svg></a>
+   <a class="entry mainlink" id="internal103" href="https://script.google.com/macros/s/AKfycbyUeAc95D5l-K0MC7yViifgtVMkDDV8JnZkF4uoWUaiIwXPxDiZYPYXogtySEzV0fcZkQ/exec"><svg><use href="#people"/></svg><span><strong>V105 · Dữ liệu nội bộ</strong><small>Đăng nhập Google để làm việc với hai bảng tính</small></span><svg><use href="#arrow"/></svg></a><a href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" class="entry legacy"><svg><use href="#people"/></svg><span><strong>Hệ thống V95</strong><small>Tiếp tục trên phiên bản cũ</small></span><svg><use href="#arrow"/></svg></a>
    <a href="#demo104" id="try102" class="entry"><svg><use href="#cal"/></svg><span><strong>V104 · Dùng thử</strong><small>5.000 hồ sơ mẫu, tách riêng dữ liệu thật</small></span><svg><use href="#arrow"/></svg></a>
    <a href="#v98" id="try" class="entry"><svg><use href="#file"/></svg><span><strong>Dùng thử V98</strong><small>Tra cứu 5.000 hồ sơ giả lập</small></span><svg><use href="#arrow"/></svg></a>
    <noscript>Bật JavaScript để xem các bản thử.</noscript>
@@ -770,9 +770,24 @@ const initialCode=v=>v==='Đồng ý PV'?'agree':'back';
 function fresh(r){
  return {meta:{},eligible:false,v:0,s:0,iv:'',status:RULES.stages[0],last:r.date,job:r.job,unit:r.unit,j:r.j,kind:r.kind,training:'',planned:'',actual:'',present:false,proposal:null,signatures:[],trail:[]}
 }
+function pendingClass105(r){return r.s>=2&&r.s<=8&&r.training&&!r.present}
+function can105(r,a){
+ if(typeof googleLive!=='undefined'&&googleLive&&r.s>=2&&r.s<=8){
+  if(a[0]==='register')return !r.training;
+  if(['reschedule','present','absent'].includes(a[0]))return !!pendingClass105(r);
+ }
+ return a[1].includes(r.s)
+}
+function min105(r,k){
+ if(typeof googleLive==='undefined'||!googleLive||r.s<2)return r.last;
+ const type=rule(k)[4];
+ if(['study','attendance'].includes(type))return r.studyLast||r.date||'';
+ if(['proposal','sign','revise'].includes(type))return r.signLast||r.date||'';
+ return r.last
+}
 function check(r,k,p){
  const a=rule(k);
- if(!a||!a[1].includes(r.s))return 'Thao tác không đúng bước. Hãy tải lại hồ sơ.';
+ if(!a||!can105(r,a))return 'Thao tác không đúng bước. Hãy tải lại hồ sơ.';
  const type=a[4],keys=['day','note'];
  if(needsTarget(k))keys.push('target');
  if(['contact','interview'].includes(type))keys.push('result');
@@ -781,7 +796,8 @@ function check(r,k,p){
  if(!p||typeof p!=='object'||keys.length!==Object.keys(p).length||!keys.every(x=>typeof p[x]==='string'&&Array.from(p[x]).length<=500))return 'Kiểm tra các trường, mỗi trường tối đa 500 ký tự.';
  if(type==='contact'&&(!RULES.calls.includes(p.result)||initialCode(p.result)!==k))return 'Chọn kết quả liên hệ.';
  if(type==='interview'&&(!RULES.results.includes(p.result)||interviewCode(p.result)!==k))return 'Chọn kết quả phỏng vấn.';
- if(!valid(p.day)||p.day<r.last)return 'Chọn ngày từ '+dateVN(r.last)+' trở đi.';
+ const minimum=min105(r,k);
+ if(!valid(p.day)||p.day<minimum)return 'Chọn ngày từ '+dateVN(minimum)+' trở đi.';
  if(needsTarget(k)&&(!valid(p.target)||p.target<p.day))return 'Chọn ngày hẹn từ '+dateVN(p.day)+' trở đi.';
  if(type==='interview'&&p.day<r.iv)return 'Ngày ghi kết quả không được trước lịch phỏng vấn.';
  if(k==='move'&&p.target===r.iv||k==='reschedule'&&p.target===r.training)return 'Hãy chọn ngày khác lịch cũ.';
@@ -843,10 +859,10 @@ const numbered=list=>list.map((x,i)=>[String(i),x]);
 function opts(r){
  if(r.s===0)return RULES.calls.map((s,i)=>['c'+i,(i===0?'Đồng ý phỏng vấn':s),initialCode(s),s]);
  if(r.s===1)return RULES.results.map((s,i)=>['i'+i,i===0?googleLive?'Tuyển dụng · Chuyển sang Data tuyển dụng':'Đạt · Lập đề xuất tuyển dụng':s,interviewCode(s),s]).sort((a,b)=>Number(b[0]==='i8')-Number(a[0]==='i8')+2*(Number(b[0]==='i0')-Number(a[0]==='i0'))).concat([['move','Đổi lịch phỏng vấn','move'],['withdraw','Hủy lịch và về ứng tuyển','withdraw']]);
- return RULES.actions.filter(a=>a[1].includes(r.s)).map(a=>[a[0],a[3],a[0]])
+ return RULES.actions.filter(a=>can105(r,a)).map(a=>[a[0],a[3],a[0]])
 }
 function workFields(r,action,old={}){
- const [v,title,k,result]=action,kind=rule(k)[4],last=r.last;
+ const [v,title,k,result]=action,kind=rule(k)[4],last=min105(r,k);
  const dateLabel={contact:'Ngày liên hệ',interview:'Ngày ghi kết quả',withdraw:'Ngày hủy lịch',move:'Ngày đổi lịch',proposal:'Ngày lập đề xuất',sign:'Ngày ký',revise:'Ngày trả lại',study:'Ngày đăng ký',attendance:'Ngày điểm danh',plan:'Ngày thông báo',start:'Ngày nhận việc thực tế',cancel:'Ngày hủy'}[kind];
  let day=googleLive?later(todayVN(),last):last;
  if(kind==='interview')day=later(day,r.iv);
@@ -884,6 +900,7 @@ function workflow(r,feedback){
  if(last)html+='<button id="seeLog">Lịch sử ('+r.trail.length+') · '+lastAction(r)+' ↓</button>';
  if(r.iv)html+='<p class="small">Lịch phỏng vấn · '+dateVN(r.iv)+'</p>';
  if(r.proposal)html+='<button id="proposalView">Xem đề xuất và các mốc ký →</button>';
+ if(googleLive&&r.s>=2&&r.s<=5)html+='<p class="small"><b>'+esc(RULES.stages[r.s])+'</b> · '+(r.training?'Tiến độ ký được theo dõi riêng.':'Có thể đăng ký học VHHN ngay trong mục Thao tác.')+'</p>';
  if(r.training)html+='<p class="small">Lịch học VHHN · '+dateVN(r.training)+(r.present?' · Có mặt':'')+'</p>';
  if(r.planned)html+='<p class="small">Dự kiến nhận việc · '+dateVN(r.planned)+'</p>';
  if(broken)return html+'<p>Nhật ký cục bộ bị lỗi. Hãy khôi phục mẫu trước khi thao tác.</p></section>';
@@ -927,7 +944,7 @@ const registered=()=>rows.filter(r=>r.training&&r.s!==10).sort((a,b)=>a.training
 function classList(){
  const all=registered(),days=[...new Set(all.map(r=>r.training))];
  $('bookTitle').textContent='Đăng ký học VHHN';
- $('entries').innerHTML=days.length?choice('class','Ngày học',days.map(v=>[v,dateVN(v)]),days[0])+'<div class="strip"><button class="go" id="exportList">Xuất CSV 9 cột</button><button id="classX">Xuất Excel</button><button id="classNotice">Lập thông báo</button><button id="classBulk">Điểm danh theo nhóm</button></div><p class="small">Các trường chưa có trong nguồn mẫu được để trống.</p><div id="roster"></div>':'<p>Chưa có hồ sơ đăng ký. Hoàn tất phê duyệt để đăng ký học VHHN.</p>';
+ $('entries').innerHTML=days.length?choice('class','Ngày học',days.map(v=>[v,dateVN(v)]),days[0])+'<div class="strip"><button class="go" id="exportList">Xuất CSV 9 cột</button><button id="classX">Xuất Excel</button><button id="classNotice">Lập thông báo</button><button id="classBulk">Điểm danh theo nhóm</button></div><p class="small">Các trường chưa có trong nguồn mẫu được để trống.</p><div id="roster"></div>':'<p>Chưa có hồ sơ đăng ký. Mở hồ sơ đã đạt phỏng vấn trong Data tuyển dụng để đăng ký học VHHN.</p>';
  if(days.length)renderClass();
  if(!$('book').open)$('book').showModal();$('book').scrollTop=0
 }
@@ -982,7 +999,7 @@ function setupTrial(){
   if(['classNotice','classBulk'].includes(el.id)){
    const roster=registered().filter(r=>r.training===$('f_class').value);
    if(el.id==='classNotice')notices(roster,'training');
-   else openBatch(roster.filter(r=>r.s===7));
+   else openBatch(roster.filter(pendingClass105),true);
    return
   }
   if(!$('details').open||!$('process'))return;
@@ -1275,11 +1292,11 @@ function openEntry(r,again=false){
   writeSet([change],()=>detail(id))
  }
 }
-function openBatch(list){
+function openBatch(list,attendanceOnly=false){
  if(!list.length)return desk('Thao tác hàng loạt','<p>Chọn hồ sơ bằng ô cạnh tên ứng viên trước khi xử lý.</p>');
- const first=list[0],options=opts(first).filter(a=>list.every(r=>opts(r).some(o=>o[0]===a[0])));
+ const first=list[0],options=opts(first).filter(a=>(!attendanceOnly||['present','absent'].includes(a[0]))&&list.every(r=>opts(r).some(o=>o[0]===a[0])));
  if(!options.length)return desk('Thao tác hàng loạt','<p>Các hồ sơ đã kết thúc hoặc không có bước chung. Lọc theo cùng trạng thái để tiếp tục.</p>'+list.slice(0,20).map(r=>listButton(r)).join(''));
- const summary=list.length+' hồ sơ · '+first.status;
+ const summary=list.length+' hồ sơ · '+(attendanceOnly?'Điểm danh VHHN':list.every(r=>r.s===first.s)?first.status:'Nhiều trạng thái');
  desk('Xử lý hàng loạt', '<p>'+esc(summary)+'</p>'+choice('bulk','Thao tác chung',options,options[0][0])+'<div id="bulkForm"></div><div id="reviewBatch"></div>');
  const action=()=>options.find(a=>a[0]===$('f_bulk').value);
  function draw(){
@@ -1696,7 +1713,7 @@ function dataQuality(r){
 function scheduleEvents(){
  const items=[],now=todayVN();
  for(const r of rows){
-  for(const [k,day,ok] of [['Phỏng vấn',r.iv,r.s===1],['Học VHHN',r.training,r.s===7],['Nhận việc',r.actual||r.planned,r.s===7||r.s===8]]){
+  for(const [k,day,ok] of [['Phỏng vấn',r.iv,r.s===1],['Học VHHN',r.training,pendingClass105(r)],['Nhận việc',r.actual||r.planned,r.s===7||r.s===8]]){
    if(day&&r.s!==10)items.push({r,k,day,active:ok,what:day<now?'Quá hạn':day===now?'Hôm nay':day===plus(now)?'Ngày mai':'Sắp tới'})
   }
  }
@@ -1730,7 +1747,7 @@ function reminders(){
  for(const r of rows){
   if(r.s===0&&r.trail.some(e=>['back','fail','withdraw'].includes(e[1])))data.push([r,'Cần liên hệ lại',r.last]);
   if(r.s===6)data.push([r,'Chưa xếp lịch VHHN',r.last]);
-  if(r.s===7&&r.training<=now)data.push([r,'Chưa điểm danh',r.training]);
+  if(pendingClass105(r)&&r.training<=now)data.push([r,'Chưa điểm danh',r.training]);
   if(r.s===8&&!r.planned)data.push([r,'Chưa hẹn nhận việc',r.last])
  }
  reviewList('Nhắc việc',data)
@@ -2447,16 +2464,17 @@ function part104(r){
  }
  return r.s<2?-1:r.s===2?0:r.s===3?1:r.s<=5?2:r.s<=7?3:4
 }
+function early105(r){return googleLive&&area104==='data'&&r.s>=2&&r.s<=5&&!!r.training}
 function inArea104(r){
  if(!area104)return true;
  const i=part104(r);
- return (card104<0?(area104==='source'?r.s<=1:r.s>=2):i===card104)&&
+ return (card104<0?(area104==='source'?r.s<=1:r.s>=2):i===card104||card104===3&&early105(r))&&
  (!$('level104').value||r.meta.O===$('level104').value)&&
  (!$('round104').value||r.round===$('round104').value)
 }
 function cards104(){
  const source=area104==='source',labels=source?sourceCards104:tdCards104,counts=labels.map(()=>0);
- for(const r of rows){const i=part104(r);if(i>=0)counts[i]++}
+ for(const r of rows){const i=part104(r);if(i>=0)counts[i]++;if(early105(r))counts[3]++}
  $('kpis').className=source?'src104':'td104';
  $('kpis').innerHTML=labels.map((name,i)=>'<button data-card104="'+i+'" aria-pressed="'+(i===card104)+'"><span><small>0'+(i+1)+'</small> '+name+'<strong>'+vn(counts[i])+'</strong></span></button>').join('');
 }
@@ -2496,7 +2514,7 @@ function row104(r){
  const status=badges(r)+(googleLive?syncMark(r):'')+small(r.trail.length?lastAction(r):'');
  return '<tr data-open="'+r.id+'" class="'+(googleLive&&syncMarks.has(r.id)&&!syncMarks.get(r.id).error?'recent':'')+'"><td><button class="btnname" aria-label="Xem '+r.code+' '+esc(r.name)+'"><span>'+esc(r.name)+small([googleLive?'':r.code,r.person,m.E,age>0?age+' tuổi':''].filter(Boolean).join(' · '))+'</span></button></td>'+
  td('Liên hệ',esc(r.phone)+small(m.I))+td('Trình độ chuyên môn',esc(degree)+small([m.Q,m.R].filter(Boolean).join(' · ')))+
- td('Vị trí / Đơn vị',esc(r.job)+small(r.unit||m.source))+td('Phỏng vấn',esc(r.round||dateVN(r.iv)||'—')+small(area104==='source'?dateVN(r.date):r.training?'VHHN · '+dateVN(r.training):''))+
+ td('Vị trí / Đơn vị',esc(r.job)+small(r.unit||m.source))+td('Phỏng vấn',esc(r.round||dateVN(r.iv)||'—')+small(area104==='source'?dateVN(r.date):r.training?'VHHN · '+dateVN(r.training)+(r.present?' · Có mặt':''):''))+
  td('Trạng thái',status)+'<td><button class="open" aria-label="Chi tiết '+r.code+'">Chi tiết</button></td></tr>'
 }
 const known104=new Map(),identity104=(n,d)=>String(n).trim().normalize('NFC').toLowerCase()+'|'+d;
