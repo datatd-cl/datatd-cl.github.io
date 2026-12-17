@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#072b50">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dZ5717kP/ozQb1Xc6mgJ/uKV5SBoMv7S9S8NIg4qVss='; img-src data: blob:; connect-src https://fqjfurxxgroxkpdyadlj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-JTUHYO7kZD0MKM4XzkcRfKY5OUC2oNVSi0RM32CvClM='; img-src data: blob:; connect-src https://fqjfurxxgroxkpdyadlj.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Tuyển dụng · THACO Chu Lai</title>
 <style>:root{--navy:#092e54;--blue:#075cab;--line:#dae3ed;--ink:#142f4a;--muted:#526980;--bg:#f3f6fa;--p:clamp(16px,3.7vw,64px);font:15px/1.48 Arial,sans-serif;color:var(--ink);background:var(--bg)}
 *{box-sizing:border-box}body,h1,h2,h3,p,dl,dd{margin:0}body:has(dialog[open]){overflow:hidden}[hidden]{display:none!important}a{color:var(--blue);text-decoration:none}button,select,input{font:inherit;color:inherit;background:#fff;min-width:0}button,select,a{cursor:pointer}button,select,input{border:1px solid #cdd9e5;border-radius:8px}button,select{min-height:40px;padding:8px 12px}button:hover,select:hover{border-color:#91b6d8;background:#f2f8ff}button:disabled{opacity:.48;cursor:default}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #13b1b8;outline-offset:2px}
@@ -173,7 +173,7 @@ body:has(#preview[open]){overflow:visible;background:white}body:has(#preview[ope
 }
 @media(max-width:850px){
 #workspace{grid-template-columns:repeat(3,minmax(0,1fr))}
-#workspace:not(.expanded) button:nth-child(n+3):not([data-do=expand]){display:none}
+#workspace:not(.expanded) button:nth-child(n+4):not([data-do=expand]){display:none}
 #workspace [data-do=expand]{display:block;background:#1a507a}#workspace button{padding:5px}
 }
 #desk.wide{width:min(1150px,96vw)}
@@ -278,6 +278,50 @@ body.dark #results tr.recent{background:#104341}
  #syncBox summary span{display:block;margin:4px 0}
 }
 @media print{body.newFlow header,#workspace:not([hidden]),#syncBox{display:none!important}}
+#theme104,#account104{display:none}
+.newFlow #theme104,.newFlow #account104{display:inline-grid;place-items:center;background:#ffffff10;border:1px solid #ffffff40;color:white;width:34px;min-height:34px;padding:6px;border-radius:9px}
+.newFlow .top{gap:12px}
+.newFlow .top svg{width:18px;height:18px}
+.newFlow #theme104[aria-pressed=true]{background:#1f7299}
+.newFlow #workspace:not([hidden]){justify-content:space-between;overflow:visible;margin-bottom:15px}
+.newFlow #workspace:not([hidden]) button{padding:7px clamp(5px,1vw,17px);font-size:clamp(13px,1vw,15px);margin:0;background:transparent}
+.newFlow #workspace:not([hidden]) button[aria-current=page]{background:#075d9f;color:white}
+.newFlow #workspace:not([hidden]) button:hover{background:#e5f1fa;color:#075480}
+.newFlow #workspace:not([hidden]) button[data-do=expand]{display:none}
+.newFlow #kpis.src104{grid-template-columns:repeat(4,1fr)}
+.newFlow #kpis.td104{grid-template-columns:repeat(5,1fr)}
+.newFlow #kpis button strong{font-size:24px;margin-top:4px}
+.newFlow #results .btnname{color:#104e7d;font-weight:700}
+.newFlow #results small{font-size:12px;line-height:1.5;font-weight:400}
+.newFlow #results td{font-size:13px;line-height:1.5}
+.newFlow #results td:first-child{min-width:190px}
+.newFlow #results tr:nth-child(even):not(.selectedRow,.recent,:hover){background:#f6fafe}
+.newFlow #results th{position:sticky;top:var(--dock);z-index:3;background:#e2effb;color:#153f65;white-space:normal}
+.newFlow .board{overflow:visible}
+.newFlow .filters select{min-width:0}
+.newFlow #flowStats{display:none}
+.newFlow #trial{margin:10px 0;padding:10px 14px}
+.newFlow #trialnote{margin-top:5px}
+.dark.newFlow #results th,.dark.newFlow #results tr:nth-child(even):not(.selectedRow,.recent,:hover){background:#193957;color:#deefff}
+.dark.newFlow #results .btnname{color:#a5daff}
+@media(max-width:1100px){
+.newFlow #workspace:not([hidden]) button svg{display:none}
+.newFlow #workspace:not([hidden]) button{white-space:normal;flex:1 1 auto}
+}
+@media(max-width:850px){
+.newFlow #workspace:not([hidden]):not(.expanded){display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.newFlow #workspace:not([hidden]):not(.expanded) button:nth-child(n+4):not([data-do=expand]){display:none}
+.newFlow #workspace:not([hidden]):not(.expanded) button:first-child{display:none}
+.newFlow #workspace:not([hidden]) button[data-do=expand]{display:flex;box-shadow:none}
+.newFlow #workspace:not([hidden]).expanded{overflow:auto}
+.newFlow #kpis.src104,.newFlow #kpis.td104{grid-template-columns:repeat(2,minmax(0,1fr))}
+.newFlow #results td{min-width:0;overflow-wrap:anywhere}
+.newFlow #results .btnname{max-width:100%}
+.newFlow .top{gap:6px}
+.newFlow #workspace:not([hidden]) button{min-width:0;font-size:12px}
+}
+@media(max-width:380px){.newFlow .top .brand span{display:none}}
+
 </style>
 </head>
 <body>
@@ -293,15 +337,15 @@ body.dark #results tr.recent{background:#104341}
 <symbol id="file" viewBox="0 0 24 24"><path d="M4 4q0-2 2-2h8l6 6v12q0 2-2 2H6q-2 0-2-2zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
 <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="overview" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 3v17h17M9 15v-5M14 15V5M19 15V8"/></symbol><symbol id="i103-mail" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 5l9 8 9-8"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20q2 3 4 0"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10z"/></symbol></defs></svg>
-<header><div class="wrap top"><a href="#" class="brand" aria-label="Tuyển dụng Chu Lai – trang chủ"><b>THACO</b><span>CHU LAI</span></a><span class="dept">Tuyển dụng</span><a id="live" class="live" href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" hidden>Hệ thống chính <svg><use href="#out"/></svg></a></div></header>
+<header><div class="wrap top"><a href="#" class="brand" aria-label="Tuyển dụng Chu Lai – trang chủ"><b>THACO</b><span>CHU LAI</span></a><span class="dept">Tuyển dụng</span><a id="live" class="live" href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" hidden>Hệ thống chính <svg><use href="#out"/></svg></a><button id="theme104" title="Giao diện tối" aria-label="Giao diện tối"><svg><use href="#moon"/></svg></button><button id="account104" aria-label="Tài khoản và cài đặt" title="Tài khoản và cài đặt"><svg><use href="#gear"/></svg></button></div></header>
 <main class="wrap" id="start">
  <section class="launch">
   <div class="welcome">
    <span class="label">THACO CHU LAI</span>
    <h1>Cổng tuyển dụng</h1>
    <p>Chọn hệ thống để tiếp tục.</p>
-   <a class="entry mainlink" id="internal103" href="https://script.google.com/macros/s/AKfycbyUeAc95D5l-K0MC7yViifgtVMkDDV8JnZkF4uoWUaiIwXPxDiZYPYXogtySEzV0fcZkQ/exec"><svg><use href="#people"/></svg><span><strong>V103 · Dữ liệu nội bộ</strong><small>Đăng nhập Google để làm việc với hai bảng tính</small></span><svg><use href="#arrow"/></svg></a><a href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" class="entry legacy"><svg><use href="#people"/></svg><span><strong>Hệ thống V95</strong><small>Tiếp tục trên phiên bản cũ</small></span><svg><use href="#arrow"/></svg></a>
-   <a href="#demo103" id="try102" class="entry"><svg><use href="#cal"/></svg><span><strong>V103 · Dùng thử</strong><small>5.000 hồ sơ mẫu, tách riêng dữ liệu thật</small></span><svg><use href="#arrow"/></svg></a>
+   <a class="entry mainlink" id="internal103" href="https://script.google.com/macros/s/AKfycbyUeAc95D5l-K0MC7yViifgtVMkDDV8JnZkF4uoWUaiIwXPxDiZYPYXogtySEzV0fcZkQ/exec"><svg><use href="#people"/></svg><span><strong>V104 · Dữ liệu nội bộ</strong><small>Đăng nhập Google để làm việc với hai bảng tính</small></span><svg><use href="#arrow"/></svg></a><a href="https://script.google.com/macros/s/AKfycbwv_Xgq6rFAgtbeDi0PNY_tEcY-PCSnfn2JL7EnxDxaxaluHzT4tNq1f8ugu_0Dngxk/exec" class="entry legacy"><svg><use href="#people"/></svg><span><strong>Hệ thống V95</strong><small>Tiếp tục trên phiên bản cũ</small></span><svg><use href="#arrow"/></svg></a>
+   <a href="#demo104" id="try102" class="entry"><svg><use href="#cal"/></svg><span><strong>V104 · Dùng thử</strong><small>5.000 hồ sơ mẫu, tách riêng dữ liệu thật</small></span><svg><use href="#arrow"/></svg></a>
    <a href="#v98" id="try" class="entry"><svg><use href="#file"/></svg><span><strong>Dùng thử V98</strong><small>Tra cứu 5.000 hồ sơ giả lập</small></span><svg><use href="#arrow"/></svg></a>
    <noscript>Bật JavaScript để xem các bản thử.</noscript>
   </div>
@@ -369,13 +413,13 @@ body.dark #results tr.recent{background:#104341}
  <section class="board">
   <div class="filters">
    <label id="seek"><svg><use href="#find"/></svg><input type="search" id="q" placeholder="Tên, mã hồ sơ, mã ứng viên, số điện thoại…" autocomplete="off" spellcheck="false" aria-label="Tìm trong hồ sơ mẫu" maxlength="80"></label>
-   <select id="unit" aria-label="Đơn vị"></select>
+   <select id="level104" aria-label="Trình độ" hidden></select><select id="unit" aria-label="Đơn vị"></select>
    <select id="job" aria-label="Vị trí"></select>
    <select id="stage" aria-label="Trạng thái"></select>
    <button id="reset" class="text">Đặt lại</button>
   </div>
-  <div class="scope"><select id="sourceFilter" hidden aria-label="Nguồn dữ liệu"></select><select id="category" hidden aria-label="Nhóm hồ sơ"><option value="0">Tất cả nhóm</option><option value="1">Công nhân</option><option value="2">Kỹ sư</option><option value="3">Có lịch phỏng vấn</option></select><div id="pills" role="group" aria-label="Lọc hồ sơ đặc biệt"></div><div id="when" hidden><label>Ngày phỏng vấn <input id="day" type="date"></label></div></div>
-  <div id="multibar" hidden><label><input type="checkbox" id="choosePage"> Chọn trang</label><button id="chooseAll">Chọn kết quả</button><button id="unpick">Bỏ chọn</button><button class="go" id="batchBtn">Thao tác <b id="selected">0</b></button><button id="eachBtn">Ghi từng kết quả</button><button id="printBatch">Biểu mẫu</button><button id="exportX">Xuất Excel</button><button id="preset">Bộ lọc</button></div>
+  <div class="scope"><select id="round104" aria-label="Đợt phỏng vấn" hidden></select><select id="sourceFilter" hidden aria-label="Nguồn dữ liệu"></select><select id="category" hidden aria-label="Nhóm hồ sơ"><option value="0">Tất cả nhóm</option><option value="1">Công nhân</option><option value="2">Kỹ sư</option><option value="3">Có lịch phỏng vấn</option></select><div id="pills" role="group" aria-label="Lọc hồ sơ đặc biệt"></div><div id="when" hidden><label>Ngày phỏng vấn <input id="day" type="date"></label></div></div>
+  <div id="multibar" hidden><label><input type="checkbox" id="choosePage"> Chọn trang</label><button id="chooseAll">Chọn kết quả</button><button id="unpick">Bỏ chọn</button><button class="go" id="batchBtn">Thao tác <b id="selected">0</b></button><button id="eachBtn">Ghi từng kết quả</button><button id="printBatch">Biểu mẫu</button><button data-do="ppt">Xuất PPT</button><button id="exportX">Xuất Excel</button><button id="preset">Bộ lọc</button></div>
   <div class="line"><div id="summary" role="status"></div><select id="order" aria-label="Sắp xếp"><option value="new">Ứng tuyển mới nhất</option><option value="date">Ngày phỏng vấn</option><option value="name">Họ tên A–Z</option><option value="code">Mã hồ sơ</option></select></div>
   <div id="results"></div>
   <div id="pager"></div>
@@ -383,8 +427,8 @@ body.dark #results tr.recent{background:#104341}
  <footer><a href="#">← Về trang chủ</a><span id="perf"></span></footer>
 </main>
 <dialog id="details" aria-labelledby="who"><div id="inside"></div></dialog>
-<dialog id="book" aria-labelledby="bookTitle"><div class="topinfo"><b id="bookTitle">Nhật ký thử V103</b><button id="closeBook" aria-label="Đóng nhật ký"><svg><use href="#close"/></svg></button></div><div id="entries"></div></dialog>
-<dialog id="account" aria-labelledby="accessTitle"><div class="topinfo"><b id="accessTitle">Tài khoản nội bộ · V103</b><button id="closeAuth" aria-label="Đóng đăng nhập"><svg><use href="#close"/></svg></button></div>
+<dialog id="book" aria-labelledby="bookTitle"><div class="topinfo"><b id="bookTitle">Nhật ký thử V104</b><button id="closeBook" aria-label="Đóng nhật ký"><svg><use href="#close"/></svg></button></div><div id="entries"></div></dialog>
+<dialog id="account" aria-labelledby="accessTitle"><div class="topinfo"><b id="accessTitle">Tài khoản nội bộ · V104</b><button id="closeAuth" aria-label="Đóng đăng nhập"><svg><use href="#close"/></svg></button></div>
 <p>Đăng nhập bằng tài khoản Supabase đã được cấp quyền thử nghiệm. Các tài khoản này có cùng quyền xử lý hồ sơ mẫu.</p>
 <form id="credentials" autocomplete="off">
 <label>Email<input id="mail" type="email" autocomplete="username" required></label>
@@ -784,6 +828,7 @@ function lastAction(r){
 }
 
 function stageCards(){
+ if(area104)return cards104();
  const counts=groups.map(()=>0);
  for(const r of rows)counts[bucket(r.s)]++;
  $('kpis').setAttribute('aria-label','Quy trình tuyển dụng');
@@ -852,6 +897,7 @@ function record(e,clickable){
  const [id,k,p,time,actor]=e,r=byId.get(id),a=rule(k)||auditType(k);
  const title=(clickable?r.code+' · ':'')+({contact:'Liên hệ',interview:'Phỏng vấn'}[a[4]]||a[3])+(p.result?' · '+p.result:'');
  const summary=[dateVN(p.day),p.target?'Hẹn '+dateVN(p.target):'',p.signer,p.reason,googleLive?p.job:p.job?roles[+p.job]:'',googleLive?p.unit:p.unit?units[+p.unit]:'',p.salary?p.salary+' triệu đồng':''].filter(Boolean);
+ if(googleLive&&k==='edit'&&p.changes)for(const [key,pair] of Object.entries(p.changes))summary.push((FIELDS[key]||label103(key))+' · '+(pair[0]||'∅')+' → '+(pair[1]||'∅'));
  const html='<b>'+esc(title)+'</b><span>'+esc(summary.join(' · '))+'</span>'+(p.note?'<span class="memo">'+esc(p.note)+'</span>':'')+'<small>'+(['back','fail','withdraw'].includes(k)?'Về hồ sơ ứng tuyển · ':'')+(actor?'TK '+esc(actor)+' · ':'')+stamp.format(time)+'</small>';
  return clickable?'<button data-entry="'+id+'" class="moment">'+html+'</button>':'<div class="moment">'+html+'</div>'
 }
@@ -1779,10 +1825,14 @@ function lookup(r){
   if(!f&&!birth)return warnDesk('Nhập tên, mã, số điện thoại hoặc ngày sinh.');
   const matches=rows.filter(r=>(!f||r.text.includes(f)||r.text.replaceAll(' ','').includes(f.replaceAll(' ','')))&&(!birth||r.birth===birth));
   const ids=[...new Set(matches.map(r=>r.p))];
-  $('lookupResults').innerHTML='<h3>'+ids.length+' ứng viên · '+matches.length+' hồ sơ</h3><p class="small">Tra cứu nguồn, lịch sử ứng tuyển, dữ liệu tuyển dụng và nghỉ việc trong bản thử.</p>'+ids.slice(0,50).map(p=>{
+  $('lookupResults').innerHTML='<h3>'+ids.length+' ứng viên · '+matches.length+' hồ sơ</h3><p class="small">'+(googleLive?'Nguồn hồ sơ và Data tuyển dụng. Nhập họ tên đầy đủ và ngày sinh để tra thêm Nguon và Nghi viec.':'Dữ liệu mẫu')+'</p>'+ids.slice(0,50).map(p=>{
    const all=people.get(p),x=all[0],quit=Math.max(...all.map(r=>Number(r.meta.quit||0)));
    return '<section class="lookup"><b>'+esc(x.person+' · '+x.name+' · '+dateVN(x.birth))+'</b><p class="small">'+esc(x.phone+' · '+(x.meta.source||'Nguồn mẫu'))+'</p>'+(quit?'<p class="warn">Đã nghỉ việc '+quit+' lần · '+esc(x.meta.quitNote)+'</p>':'')+all.map(r=>listButton(r,(r.trail.filter(e=>rule(e[1])?.[4]==='interview').length)+' lần phỏng vấn · '+dateVN(r.date))).join('')+'</section>'
   }).join('')+(ids.length>50?'<p>Hiển thị 50 người đầu. Nhập thêm điều kiện để thu hẹp kết quả.</p>':'')
+  if(googleLive&&f&&birth){
+   const slot=document.createElement('div');$('lookupResults').prepend(slot);slot.textContent='Đang đối chiếu THACO…';
+   verify104($('f_whoName').value.trim(),birth).then(v=>slot.innerHTML=simple(['Nguồn','Mã','Họ tên','Ngày sinh','Thông tin'],v.map(x=>x.map((y,i)=>i===3?dateVN(y):y)))).catch(e=>slot.textContent=e.message)
+  }
  }
  $('lookupNow').onclick=lookupNow;if(r)lookupNow()
 }
@@ -1918,7 +1968,7 @@ function toolsFor(r){
 }
 const legacyLink=()=>'<a class="old" href="'+esc($('live').href)+'" rel="noopener noreferrer" target="_blank">Mở Hệ thống chính ↗</a>';
 function switchDesk(){
- activeNav='';
+ activeNav='';area104='';card104=-1;
  refBook=null;
  closeDesk();picked.clear();shownList=[];filteredList=[];seeds=[];extra={};
  $('multibar').hidden=$('workspace').hidden=!inTrial;
@@ -1943,7 +1993,7 @@ const setting=(key,def)=>{try{return JSON.parse(localStorage.getItem('thaco101.'
 function saveSetting(key,v){try{localStorage.setItem('thaco101.'+key,JSON.stringify(v))}catch{warnDesk('Trình duyệt không cho lưu tùy chọn.')}}
 const selectedRows=()=>[...picked].map(i=>byId.get(i)).filter(Boolean);
 function showSubset(list,select=false){
- closeDesk();reset();extra.only=Array.from(new Set(list.map(r=>r.id)));picked.clear();if(select)extra.only.forEach(i=>picked.add(i));render();$('multibar').scrollIntoView({block:'center'})
+ areaView104('');extra.only=Array.from(new Set(list.map(r=>r.id)));picked.clear();if(select)extra.only.forEach(i=>picked.add(i));render();$('multibar').scrollIntoView({block:'center'})
 }
 function afterList(list,shown){
  shownList=shown;filteredList=list;
@@ -1963,7 +2013,7 @@ function syncSelection(){
 }
 function home(){
  const active=scheduleEvents().filter(e=>e.active),now=todayVN(),today=active.filter(e=>e.day===now);
- desk('Tổng quan tuyển dụng','<div class="tiles">'+[['Hồ sơ',rows.length],['Công nhân',rows.filter(r=>r.kind==='Công nhân').length],['Kỹ sư',rows.filter(r=>r.kind==='Kỹ sư').length],['Nhận việc',rows.filter(r=>r.s===9).length]].map(([label,n])=>'<div>'+label+'<b>'+vn(n)+'</b></div>').join('')+'</div><div class="strip">'+btn('calendar','Lịch tháng')+btn('reminders','Nhắc việc')+btn('eligible','Rà soát đủ điều kiện')+btn('reports','Báo cáo')+'</div><h3>Hôm nay · '+dateVN(now)+'</h3>'+(today.map(x=>listButton(x.r,x.k)).join('')||'<p>Không có lịch hôm nay.</p>')+'<h3>Lịch sắp tới</h3>'+(active.filter(x=>x.day>now).slice(0,25).map(x=>listButton(x.r,dateVN(x.day)+' · '+x.k)).join('')||'<p>Chưa có lịch sắp tới.</p>')+'<h3>Vừa cập nhật</h3>'+log.slice(-6).reverse().map(e=>listButton(byId.get(e[0]),(rule(e[1])||auditType(e[1]))[3])).join(''))
+ desk('Tổng quan tuyển dụng','<div class="tiles">'+[['Hồ sơ',rows.length],['Công nhân',rows.filter(r=>r.kind==='Công nhân').length],['Kỹ sư',rows.filter(r=>r.kind==='Kỹ sư').length],['Nhận việc',rows.filter(r=>r.s===9).length]].map(([label,n])=>'<div>'+label+'<b>'+vn(n)+'</b></div>').join('')+'</div><div class="strip">'+btn('calendar','Lịch tuyển dụng')+btn('ppt','Xuất PPT')+btn('links','Tham chiếu')+btn('reminders','Nhắc việc')+btn('eligible','Rà soát đủ điều kiện')+btn('reports','Báo cáo')+'</div><h3>Hôm nay · '+dateVN(now)+'</h3>'+(today.map(x=>listButton(x.r,x.k)).join('')||'<p>Không có lịch hôm nay.</p>')+'<h3>Lịch sắp tới</h3>'+(active.filter(x=>x.day>now).slice(0,25).map(x=>listButton(x.r,dateVN(x.day)+' · '+x.k)).join('')||'<p>Chưa có lịch sắp tới.</p>')+'<h3>Vừa cập nhật</h3>'+log.slice(-6).reverse().map(e=>listButton(byId.get(e[0]),(rule(e[1])||auditType(e[1]))[3])).join(''))
 }
 function hub(){
  desk('Trung tâm', '<div class="tiles hub">'+[['home','Tổng quan'],['settings95','Mẫu V95'],['quality','Kiểm tra dữ liệu'],['reminders','Nhắc việc'],['eligible','Rà soát đủ điều kiện'],['forms','Xuất hàng loạt'],['audit','Nhật ký'],['structure','Cấu trúc & kiểm kê'],['storage','Lưu trữ'],['class','Danh sách VHHN'],['ppt','Xuất PPT']].map(([code,label])=>btn(code,label)).join('')+
@@ -2022,15 +2072,14 @@ async function storageDesk(){
 function structures(){
  const cols=[['Phỏng vấn','DX','EB'],['Đề xuất','EC','EG'],['Đơn vị ký','ED','EH'],['Ban nhân sự ký','EE','EI'],['Phê duyệt','EF','EJ'],['VHHN','DZ','ED'],['Điểm danh','EB','EF'],['Dự kiến nhận việc','EP','ET'],['Ngày nhận việc','EQ','EU']];
  const summary=[['Số hồ sơ',rows.length],['Số ứng viên',people.size],['Lượt ứng tuyển lại',rows.length-people.size],['Mã hồ sơ trùng',rows.length-byId.size],['Sự kiện',log.length],['Thời gian dựng danh sách (ms)',Math.ceil(lastMs)]];
- desk('Kiểm kê & cấu trúc V103',simple(['Chỉ số','Giá trị'],summary)+simple(['Dữ liệu','Công nhân','Kỹ sư'],cols)+'<button id="outInventory">Xuất kiểm kê mẫu</button><h3>Kiểm kê tệp Excel mẫu</h3><label>Chọn tệp .xlsx trên thiết bị<input type="file" id="inventoryBook" accept=".xlsx"></label><div id="scanResult"></div><p>Để kiểm kê toàn bộ trang tính của V95, mở Trung tâm trong Hệ thống chính.</p>'+legacyLink());
+ desk('Kiểm kê & cấu trúc V104',simple(['Chỉ số','Giá trị'],summary)+simple(['Dữ liệu','Công nhân','Kỹ sư'],cols)+'<button id="outInventory">Xuất kiểm kê mẫu</button><h3>Kiểm kê tệp Excel mẫu</h3><label>Chọn tệp .xlsx trên thiết bị<input type="file" id="inventoryBook" accept=".xlsx"></label><div id="scanResult"></div><p>Để kiểm kê toàn bộ trang tính của V95, mở Trung tâm trong Hệ thống chính.</p>'+legacyLink());
  $('inventoryBook').onchange=auditFile;
- $('outInventory').onclick=()=>excel('Kiem_ke_V103',[['Chỉ số','Giá trị',''],...summary,['Trường','CN','KS'],...cols])
+ $('outInventory').onclick=()=>excel('Kiem_ke_V104',[['Chỉ số','Giá trị',''],...summary,['Trường','CN','KS'],...cols])
 }
 const menu={viewer:viewFiles,reference:referenceTable,
  expand:()=>{$('workspace').classList.toggle('expanded');paintNav()},home,hub,calendar:()=>calendar(),interviews:()=>planDesk(),settings95:source95,reports,notices:()=>notices(selectedRows()),lookup:()=>lookup(),reminders,eligible,audit,structure:structures,storage:storageDesk,links:referenceLinks,ppt:openPPT,templateX,
  quality:()=>reviewList('Kiểm tra dữ liệu',rows.flatMap(r=>dataQuality(r).map(k=>[r,k]))),
- source:()=>{closeDesk();reset(0,states[0]);activeNav='source';paintNav();$('summary').scrollIntoView({block:'center'})},
- data:()=>{closeDesk();reset();extra.data=true;activeNav='data';paintNav();render();$('summary').scrollIntoView({block:'center'})},
+ source:()=>areaView104('source'),data:()=>areaView104('data'),
  dark:()=>{const dark=document.body.classList.toggle('dark');saveSetting('dark',dark);paintNav()},
  inspect:googleCheck,edit:r=>googleLive?liveForm(r):openEntry(r),again:r=>googleLive?liveForm(r,true):openEntry(r,true),history:r=>lookup(r),attach:r=>googleLive?showCV(r):attached(r),forms:r=>documents(r?[r]:selectedRows()),draft:r=>notices([r]),class:()=>{closeDesk();classList()}
 };
@@ -2043,7 +2092,7 @@ function setupDesk(){
  $('addOne').onclick=()=>googleLive?liveForm():openEntry();$('importX').onclick=()=>googleLive?liveImport():importData();
  $('eachBtn').onclick=()=>sheetDesk(selectedRows());
  $('batchBtn').onclick=()=>openBatch(selectedRows());$('printBatch').onclick=()=>documents(selectedRows());$('preset').onclick=filterDesk;
- $('exportX').onclick=()=>excel('Tuyen_dung_V103',exportRows(picked.size?selectedRows():filteredList));
+ $('exportX').onclick=()=>excel('Tuyen_dung_V104',exportRows(picked.size?selectedRows():filteredList));
  $('choosePage').onchange=()=>{for(const r of shownList)if($('choosePage').checked)picked.add(r.id);else picked.delete(r.id);syncSelection()};
  $('chooseAll').onclick=()=>{picked=new Set(filteredList.map(r=>r.id));syncSelection()};
  $('unpick').onclick=()=>{picked.clear();syncSelection()};
@@ -2359,15 +2408,16 @@ function viewDemand(initial){
  $('f_demandKind').onchange=select;select()
 }
 
-const navItems=[['source','Nguồn hồ sơ','people'],['data','Data tuyển dụng','work'],['interviews','Kế hoạch phỏng vấn','cal'],['calendar','Lịch tuyển dụng','cal'],['home','Tổng quan','overview'],['reports','Báo cáo','chart'],['lookup','Tra cứu','find'],['viewer','Xem hồ sơ','file'],['reminders','Nhắc việc','bell'],['notices','Thông báo','i103-mail'],['hub','Trung tâm','overview'],['links','Tham chiếu','file'],['ppt','Xuất PPT','chart']];
+const navItems=[['home','Trang chủ','overview'],['source','Nguồn hồ sơ','people'],['data','Data tuyển dụng','work'],['interviews','Kế hoạch phỏng vấn','cal'],['lookup','Tra cứu','find'],['viewer','Xem hồ sơ','file'],['notices','Thông báo','i103-mail']];
 let activeNav='';
 function paintNav(){
  const el=$('workspace'),expanded=el.classList.contains('expanded'),dark=document.body.classList.contains('dark');
+ $('theme104').setAttribute('aria-pressed',String(dark));
  const model=activeNav+'|'+expanded+'|'+dark;
  if(el.dataset.model===model)return;
  el.dataset.model=model;
  const left=el.scrollLeft;
- el.innerHTML=[...navItems,['dark',dark?'Giao diện sáng':'Giao diện tối','moon'],['expand',expanded?'Thu gọn':'Tất cả','menu']].map(([v,name,ic])=>'<button type="button" data-do="'+v+'" '+(activeNav===v?'aria-current="page" ':'')+(v==='expand'?'aria-expanded="'+expanded+'"':'')+'>'+icon(ic)+name+'</button>').join('');
+ el.innerHTML=[...navItems,['expand',expanded?'Thu gọn':'Tất cả','menu']].map(([v,name,ic])=>'<button type="button" data-do="'+v+'" '+(activeNav===v?'aria-current="page" ':'')+(v==='expand'?'aria-expanded="'+expanded+'"':'')+'>'+icon(ic)+name+'</button>').join('');
  el.scrollLeft=expanded?0:left;
  const current=el.querySelector('[aria-current]');
  if(current&&!expanded){const box=current.getBoundingClientRect(),edge=el.getBoundingClientRect();if(box.x<edge.x+115||box.right>edge.right)el.scrollLeft+=box.x-edge.x-120}
@@ -2377,13 +2427,90 @@ function navInit(){
  new ResizeObserver(()=>document.documentElement.style.setProperty('--dock',(el.offsetHeight+document.querySelector('header').offsetHeight)+'px')).observe(el);
  el.addEventListener('click',e=>{
   const b=e.target.closest('[data-do]');if(!b||b.dataset.do==='expand')return;
-  if(b.dataset.do!=='dark')activeNav=b.dataset.do;
+  if(!['notices','viewer'].includes(b.dataset.do)){picked.clear();syncSelection()}activeNav=b.dataset.do;
   el.classList.remove('expanded');paintNav()
  });
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el.classList.contains('expanded')){el.classList.remove('expanded');paintNav();el.querySelector('[data-do=expand]').focus()}})
 }
 
-// V103. In production this code runs in a private Apps Script HTML service.
+let area104='',card104=-1;
+const edu104=['Tiến sĩ','Thạc sĩ','Đại học','Cao đẳng','Trung cấp','Sơ cấp','Lao động phổ thông'];
+const grades104=Array.from({length:7},(_,i)=>String(i+6).padStart(2,'0')+'/12');
+const options104=(k,l,a,v)=>choice(k,l,[['','Chọn '+l.toLowerCase()],...[...new Set([...a,...(v?[v]:[])])].map(x=>[x,x])],v);
+const sourceCards104=['Ứng tuyển','Phỏng vấn','Phỏng vấn đạt','UV loại hồ sơ'];
+const tdCards104=['Đã phỏng vấn','Lập đề xuất','Trình ký','Học VHHN','Nhận việc'];
+function part104(r){
+ if(area104==='source'){
+  if(r.s===1)return 1;
+  if(r.s===0)return r.trail.slice().reverse().find(x=>['agree','fail','back','withdraw'].includes(x[1]))?.[1]==='fail'?3:0;
+  return r.trail.some(x=>x[1]==='pass')?2:-1
+ }
+ return r.s<2?-1:r.s===2?0:r.s===3?1:r.s<=5?2:r.s<=7?3:4
+}
+function inArea104(r){
+ if(!area104)return true;
+ const i=part104(r);
+ return (card104<0?(area104==='source'?r.s<=1:r.s>=2):i===card104)&&
+ (!$('level104').value||r.meta.O===$('level104').value)&&
+ (!$('round104').value||r.round===$('round104').value)
+}
+function cards104(){
+ const source=area104==='source',labels=source?sourceCards104:tdCards104,counts=labels.map(()=>0);
+ for(const r of rows){const i=part104(r);if(i>=0)counts[i]++}
+ $('kpis').className=source?'src104':'td104';
+ $('kpis').innerHTML=labels.map((name,i)=>'<button data-card104="'+i+'" aria-pressed="'+(i===card104)+'"><span><small>0'+(i+1)+'</small> '+name+'<strong>'+vn(counts[i])+'</strong></span></button>').join('');
+}
+function areaView104(area){
+ closeDesk();picked.clear();area104=area;card104=-1;
+ const src=area==='source';
+ document.querySelector('#demo h1').textContent=src?'Nguồn hồ sơ':area?'Data tuyển dụng':'Hồ sơ tuyển dụng';
+ $('level104').hidden=!src;$('unit').hidden=src;$('round104').hidden=src||!area||!googleLive;
+ $('journal').hidden=$('classList').hidden=src;
+ $('order').options[0].textContent=area==='data'?'Dòng mới nhất':'Ứng tuyển mới nhất';
+ $('level104').value=$('round104').value='';
+ $('kpis').className='';
+ if(googleLive){
+  $('sourceFilter').replaceChildren(new Option('Tất cả nguồn',''),...Object.entries(sourceNames).filter(([t])=>!area||['cn','ks'].includes(t)===!src).map(([t,n])=>new Option(n,t)));
+ }
+ reset();activeNav=area;paintNav();window.scrollTo(0,0)
+}
+function init104(){
+ $('level104').replaceChildren(new Option('Tất cả trình độ',''),...edu104.map(x=>new Option(x,x)));
+ $('level104').onchange=$('round104').onchange=()=>{picked.clear();render()};
+ $('kpis').addEventListener('click',e=>{
+  const b=e.target.closest('[data-card104]');if(!b)return;
+  const i=+b.dataset.card104;card104=i===card104?-1:i;
+  picked.clear();$('stage').value='';$('sourceFilter').value='';extra={};render()
+ });
+ $('reset').onclick=()=>{if(area104)areaView104(area104);else reset()};
+ document.addEventListener('change',e=>{if(e.target.closest('.filters,.scope')&&!busy){picked.clear();syncSelection()}});
+ $('q').addEventListener('input',()=>{if(!busy){picked.clear();syncSelection()}});
+ $('theme104').onclick=()=>menu.dark();
+ $('account104').onclick=()=>desk('Tài khoản và cài đặt','<p>'+esc(googleLive?'Tài khoản Google nội bộ · '+($('account104').dataset.actor||'Đang xác minh'):'Phiên dùng thử')+'</p><div class="strip">'+btn('dark','Đổi giao diện')+btn('audit','Nhật ký')+btn('links','Tham chiếu')+btn('ppt','Xuất PPT')+btn('structure','Kiểm kê')+btn('storage','Lưu trữ')+btn('quality','Kiểm tra dữ liệu')+btn('eligible','Rà soát đủ điều kiện')+btn('settings95','Mẫu V95')+'</div>');
+}
+function row104(r){
+ const m=r.meta||{},age=valid(r.birth)?Number(todayVN().slice(0,4))-Number(r.birth.slice(0,4)):0;
+ const small=v=>v?'<small>'+esc(v)+'</small>':'';
+ const degree=m.O==='Lao động phổ thông'?m.N||m.O:[m.O,m.P].filter(Boolean).join(' · ')||m.N||'—';
+ const td=(l,v)=>'<td data-title="'+l+'">'+v+'</td>';
+ const status=badges(r)+(googleLive?syncMark(r):'')+small(r.trail.length?lastAction(r):'');
+ return '<tr data-open="'+r.id+'" class="'+(googleLive&&syncMarks.has(r.id)&&!syncMarks.get(r.id).error?'recent':'')+'"><td><button class="btnname" aria-label="Xem '+r.code+' '+esc(r.name)+'"><span>'+esc(r.name)+small([googleLive?'':r.code,r.person,m.E,age>0?age+' tuổi':''].filter(Boolean).join(' · '))+'</span></button></td>'+
+ td('Liên hệ',esc(r.phone)+small(m.I))+td('Trình độ chuyên môn',esc(degree)+small([m.Q,m.R].filter(Boolean).join(' · ')))+
+ td('Vị trí / Đơn vị',esc(r.job)+small(r.unit||m.source))+td('Phỏng vấn',esc(r.round||dateVN(r.iv)||'—')+small(area104==='source'?dateVN(r.date):r.training?'VHHN · '+dateVN(r.training):''))+
+ td('Trạng thái',status)+'<td><button class="open" aria-label="Chi tiết '+r.code+'">Chi tiết</button></td></tr>'
+}
+const known104=new Map(),identity104=(n,d)=>String(n).trim().normalize('NFC').toLowerCase()+'|'+d;
+async function verify104(name,dob){
+ const out=await call103('lookup',{name,dob});
+ const codes=[...new Set(out.filter(x=>x[0]==='Nguon'&&x[1]).map(x=>x[1]))];
+ const key=identity104(name,dob),code=codes.length===1?codes[0]:codes.length?'Cần đối chiếu mã':'Chưa có mã UV';
+ known104.set(key,code);
+ for(const x of rows)if(identity104(x.name,x.birth)===key)hydrate(x);
+ render(false);return out
+}
+
+
+// V104. In production this code runs in a private Apps Script HTML service.
 // Public build pins googleLive=false. No workspace identifiers live in that build.
 const googleLive=false;
 let loading103=false,liveErrors=[],syncMarks=new Map(),recent103=[],loaded103=false;
@@ -2409,12 +2536,12 @@ async function googleCheck(r){
  if(!r||!r.birth)return desk('Đối chiếu THACO','Cần chọn hồ sơ có họ tên và ngày sinh.');
  desk('Đối chiếu THACO','<p>'+esc(r.name)+' · '+dateVN(r.birth)+'</p><div id="verify103">Đang tra Nghi viec và Nguon…</div>');
  const view=$('verify103');
- try{const data=await call103('lookup',{name:r.name,dob:r.birth});view.innerHTML=simple(['Nguồn','Mã','Họ tên','Ngày sinh','Thông tin đối chiếu'],data.map(x=>x.map((v,i)=>i===3?dateVN(v):v)))+'<p class="small">Tối đa 20 kết quả mỗi nguồn theo họ tên và ngày sinh. Đối chiếu thêm mã trước khi kết luận.</p>'}
+ try{const data=await verify104(r.name,r.birth);view.innerHTML=simple(['Nguồn','Mã','Họ tên','Ngày sinh','Thông tin đối chiếu'],data.map(x=>x.map((v,i)=>i===3?dateVN(v):v)))+'<p class="small">Tối đa 20 kết quả mỗi nguồn theo họ tên và ngày sinh. Đối chiếu thêm mã trước khi kết luận.</p>'}
  catch(e){view.textContent=e.message}
 }
 const code103=(v,prefix)=>prefix+'-'+v.toString(36).toUpperCase();
 function hydrate(r){
- r.code=code103(r.id,'HS');r.person=code103(r.p,'UV');
+ r.code=code103(r.id,'HS');r.person=known104.get(identity104(r.name,r.birth))||'Chưa đối chiếu mã';
  r.j=r.t==='ks'?6:r.t==='cn'?0:-1;r.v=r.iv?asDay(r.iv):0;r.d=r.date?asDay(r.date):0;
  r.status=RULES.stages[r.s];r.key=fullkey(r.name,r.birth);
  r.text=norm([r.code,r.person,r.name,r.phone,r.meta.BE,r.meta.source,r.job,r.unit,r.code.replace('-',''),r.person.replace('-','')].join(' '));return r
@@ -2439,6 +2566,9 @@ function merge103(items,initial=false){
  $('nlog').textContent=vn(log.length)
 }
 function showFilters(){
+ const rnd=$('round104'),prior=rnd.value;
+ rnd.replaceChildren(new Option('Tất cả đợt PV',''),...[...new Set(rows.map(x=>x.round).filter(Boolean))].map(x=>new Option(x,x)));
+ if(prior&&[...rnd.options].some(x=>x.value===prior))rnd.value=prior;
  for(const [id,data,key,label] of [['unit',units,'unit','Tất cả đơn vị'],['job',roles,'job','Tất cả vị trí']]){
   const prev=$(id).value;
   data.splice(0,data.length,...[...new Set(rows.map(r=>r[key]).filter(Boolean))].sort(collator.compare));
@@ -2449,7 +2579,7 @@ function startLive(){
  inTrial=true;session={google:true};document.body.classList.add('newFlow','real103');switchDesk();
  $('start').hidden=true;$('demo').hidden=$('live').hidden=$('trial').hidden=$('category').hidden=$('flowStats').hidden=false;
  for(const id of ['erase','guide','login'])$(id).hidden=true;
- $('ver').textContent='V103 · GOOGLE SHEETS';$('q').setAttribute('aria-label','Tìm ứng viên');$('reload').setAttribute('aria-label','Đọc lại hai tệp Google Sheets');
+ $('ver').textContent='V104 · GOOGLE SHEETS';$('q').setAttribute('aria-label','Tìm ứng viên');$('reload').setAttribute('aria-label','Đọc lại hai tệp Google Sheets');
  $('sourceFilter').hidden=false;$('sourceFilter').replaceChildren(new Option('Tất cả nguồn',''),...Object.entries(sourceNames).map(([v,n])=>new Option(n,v)));
  $('sourceFilter').onchange=()=>{extra={};$('stage').value='';render()};
  $('stage').replaceChildren(new Option('Mọi trạng thái',''),...RULES.stages.map(v=>new Option(v,v)));
@@ -2461,7 +2591,7 @@ function startLive(){
  $('trialnote').textContent='Chọn một hồ sơ để liên hệ, phỏng vấn hoặc cập nhật tiến độ.';
  $('syncList').onclick=e=>{const id=e.target.closest('[data-syncid]')?.dataset.syncid;if(id)detail(+id)};
  window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue=''}});
- refreshLive()
+ areaView104('source');refreshLive()
 }
 function meter(title,done,total,subtitle='',error=false){
  const box=$('syncBox');box.hidden=false;box.classList.toggle('error',error);
@@ -2470,13 +2600,13 @@ function meter(title,done,total,subtitle='',error=false){
 }
 async function refreshLive(){
  if(loading103||busy)return;
- loading103=true;loaded103=false;version++;picked.clear();liveErrors=[];syncMarks.clear();recent103=[];
+ known104.clear();loading103=true;loaded103=false;version++;picked.clear();liveErrors=[];syncMarks.clear();recent103=[];
  $('syncList').replaceChildren();$('syncBox').open=false;
  $('reload').disabled=true;status('Đang kiểm tra hai tệp…');
  byId=new Map();people=new Map();possible=new Map();rows=[];log=[];showFilters();reset();$('nlog').textContent='0';
  $('flowStats').textContent='';meter('Đang mở Google Sheets',0,1);
  try{
-  const sizes=await call103('init'),jobs=[];
+  const sizes=await call103('init'),jobs=[];$('account104').dataset.actor=sizes.actor;
   for(const t of ['pv','imp','ks','chung','cn']){
    const step=['cn','ks'].includes(t)?320:750,min=['cn','ks'].includes(t)?5:2;
    for(let end=sizes[t];end>=min;end-=step)jobs.push({t,offset:Math.max(min,end-step+1),count:Math.min(step,end-min+1)})
@@ -2498,6 +2628,19 @@ async function refreshLive(){
   await Promise.all([stream(),stream()]);
   log.sort((a,b)=>a[3]-b[3]);showFilters();render(false);
   if(liveErrors.length)throw Error(liveErrors.slice(0,3).join(' · '));
+  const sequence=version;
+  const identities=rows.filter(r=>r.name&&r.birth);
+  const fillCodes=async()=>{
+   for(let i=0;i<identities.length;i+=8000){
+    const part=identities.slice(i,i+8000);
+    const result=await call103('codes',part.map(r=>[r.name,r.birth]));
+    if(sequence!==version)return;
+    part.forEach((r,j)=>{const key=identity104(r.name,r.birth);if(!known104.has(key))known104.set(key,result[j])});
+    for(const r of rows)hydrate(r);
+    render(false)
+   }
+  };
+  fillCodes().catch(()=>{if(sequence===version)$('trialnote').textContent='Chưa tải đủ mã ứng viên. Dùng Đối chiếu THACO trên hồ sơ.'});
   ready=loaded103=true;status('Google Sheets · Đã kết nối',true);
   $('syncBox').hidden=true;
   $('flowStats').textContent=Object.entries(sourceNames).map(([k,v])=>v+'  '+vn(rows.filter(r=>r.t===k).length)).join('   ·   ');
@@ -2538,26 +2681,36 @@ async function saveLive(changes,onSaved,single=false){
  busy=true;$('reload').disabled=true;
  const lock=$('desk').open?$('deskBody'):$('inside');lock.inert=true;
  const button=$('saveEvent');if(button)button.disabled=true;
- let count=0,success=0;const saved=[],problems=[],list=$('syncList'),start=performance.now();
+ let count=0,success=0,inflight=0;const saved=[],problems=[],list=$('syncList'),start=performance.now();
  list.replaceChildren();$('syncBox').open=true;
  function paint(){
   const msg='Đã đồng bộ '+success+'/'+jobs.length+' hồ sơ';
-  const info=problems.length?problems.length+' cần kiểm tra · '+problems[0]:count<jobs.length?'Đang ghi…':((performance.now()-start)/1000).toFixed(1)+' giây';
+  const info=problems.length?problems.length+' cần kiểm tra · '+problems[0]:count<jobs.length?'Đang ghi '+inflight+' · Chờ '+Math.max(0,jobs.length-count-inflight):((performance.now()-start)/1000).toFixed(1)+' giây';
   meter(msg,count,jobs.length,info,!!problems.length);
   liveMsg(msg+' · '+info)
  }
  async function process(batch){
+  inflight=batch.length;
   for(const q of batch)syncMarks.set(q.id,{message:'Đang đồng bộ…'});
   paint();render(false);
   let result,error;
   try{result=await call103('save',batch);if(result.length!==batch.length)throw Error('Thiếu xác nhận của Google Sheets.')}
   catch(e){
-   if(batch.length>1&&e.message.startsWith('V103 •')&&!/Chưa xác nhận|nhật ký|Tài khoản|Tiêu đề|đang lưu/.test(e.message)){
+   if(batch.length>1&&e.message.startsWith('V104 •')&&!/Chưa xác nhận|nhật ký|Tài khoản|Tiêu đề|đang lưu/.test(e.message)){
     const half=Math.floor(batch.length/2);await process(batch.slice(0,half));await process(batch.slice(half));return
    }
    error=e.message
   }
-  if(!error)merge103(result);
+  inflight=0;if(!error){
+   for(const rec of result){
+    const diff=jobs.find(q=>q.id===rec.id);
+    if(jobs.length===1&&!known104.has(identity104(rec.name,rec.birth))&&rec.birth&&(!diff||diff.code==='edit')){
+      const orig=identity104(rec.name,rec.birth);
+      call103('codes',[[rec.name,rec.birth]]).then(([code])=>{if(byId.get(rec.id)===rec){known104.set(orig,code);hydrate(rec);render(false)}}).catch(()=>{})
+    }
+   }
+   merge103(result)
+  }
   batch.forEach((q,i)=>{
    const r=error?byId.get(q.id):result[i],name=r?.name||q.body.meta?.D||'Hồ sơ';
    const message=error||'Đã đồng bộ · '+sourceNames[r.t]+' · Dòng '+r.n;
@@ -2574,8 +2727,10 @@ async function saveLive(changes,onSaved,single=false){
   const size=jobs.length<=5?1:jobs.length<=30?4:12;
   for(let i=0;i<jobs.length;i+=size)await process(jobs.slice(i,i+size));
   if(saved.length){
+   if(!problems.length){picked.clear();syncSelection()}
    $('flowStats').textContent=Object.entries(sourceNames).map(([k,v])=>v+'  '+vn(rows.filter(r=>r.t===k).length)).join('   ·   ');
    if(!single)closeDesk();
+   if(jobs[0].code==='create'&&!problems.length){areaView104('source')}
    if(single&&$('details').open&&+$('process')?.dataset.id===saved[0])detail(saved[0],'✓ Đã đồng bộ · '+sourceNames[byId.get(saved[0]).t]+' · Dòng '+byId.get(saved[0]).n);
    if(!single&&onSaved&&!problems.length)onSaved(saved);
    if(!single&&!$('desk').open&&!$('details').open)$('syncBox').scrollIntoView({block:'center'});
@@ -2589,18 +2744,24 @@ function liveForm(r,again=false){
  const edit=r&&!again,td=edit&&['cn','ks'].includes(r.t),keys=td?'D E F G H I N O P Q R S T U W AA AB AU AV BB BC BD BE BF BI BS BT BU BV BZ CP CQ CR DE EA'.split(' '):impKeys.slice(1).filter(k=>!edit||r.t!=='pv'||k!=='salaryRequest');
  const id=crypto.randomUUID();
  desk(edit?'Sửa hồ sơ · '+r.code:again?'Ứng tuyển lại · UV IMP':'Thêm hồ sơ · UV IMP',
- '<p>'+(td?'Chỉ cập nhật các trường đã sửa.':edit?'Lưu điều chỉnh vào nhật ký tuyển dụng, giữ nguyên phiếu đăng ký gốc.':'Ghi một lượt ứng tuyển vào UV IMP.')+'</p><div class="formGrid">'+(edit?'':field('submitted','Ngày ứng tuyển',todayVN()))+
- keys.map(k=>{const v=r?.meta[k]||'',label=(td?FIELDS[k]:label103(k))+(['D','F','H','AV'].includes(k)?' *':'');return k==='W'||v.length>500?'<label>'+esc(label)+'<textarea id="f_l'+k+'" maxlength="10000">'+esc(v)+'</textarea></label>':field('l'+k,label,v,['F','BF'].includes(k)?'date':'text')}).join('')+'</div><button class="go commit" id="submit103">'+(edit?'Lưu thay đổi':'Ghi vào UV IMP')+'</button>');
+ '<p>'+(td?'Chỉ cập nhật các trường đã sửa.':edit?'Ghi trực tiếp các trường thay đổi vào '+esc(sourceNames[r.t])+' dòng '+r.n+' và lưu lịch sử tại Nhật ký UV V104.':'Ghi một lượt ứng tuyển vào UV IMP.')+'</p><div class="formGrid">'+(edit?'':field('submitted','Ngày ứng tuyển',todayVN()))+
+ keys.map(k=>{const v=r?.meta[k]||'',label=(td?FIELDS[k]:label103(k))+(['D','F','H','AV'].includes(k)?' *':'');if(k==='E'||k==='N'||k==='O')return options104('l'+k,label,k==='E'?['Nam','Nữ']:k==='N'?grades104:edu104,v);return k==='W'||v.length>500?'<label>'+esc(label)+'<textarea id="f_l'+k+'" maxlength="10000">'+esc(v)+'</textarea></label>':field('l'+k,label,v,['F','BF'].includes(k)?'date':'text')}).join('')+'</div><button class="go commit" id="submit103">'+(edit?'Lưu thay đổi':'Ghi vào UV IMP')+'</button>');
  if(td&&r.proposal)for(const k of ['AU','AV','BI','DE'])$('f_l'+k).disabled=true;
+ const level=$('f_lO'),more=['P','Q','R'].map(k=>$('f_l'+k));
+ level.onchange=()=>{for(const el of more)el.closest('label').hidden=level.value==='Lao động phổ thông'};
+ level.onchange();
  $('submit103').onclick=()=>{
+  if(!edit&&(!level.value||!$('f_lN').value||!$('f_lE').value))return warnDesk('Chọn giới tính, văn hóa và trình độ.');
+  if(edu104.slice(0,-1).includes(level.value)&&(!edit||level.value!==r.meta.O||more.some(el=>el.value.trim()!==String(r.meta[el.id.slice(3)]||'')))&&(more.some(el=>!el.value.trim())||!/^\d{4}$/.test(more[2].value.trim())))return warnDesk('Nhập ngành, trường và năm tốt nghiệp gồm 4 chữ số.');
   const meta=Object.fromEntries(keys.map(k=>[k,$('f_l'+k).value.trim()]));
+  if(level.value==='Lao động phổ thông'&&(!edit||r.meta.O!==level.value))meta.P=meta.Q=meta.R='';
   const day=edit?r.last:$('f_submitted').value;
   if(!meta.D||!valid(meta.F)||!meta.H||!meta.AV||(!edit&&(!valid(day)||day<=meta.F||r&&day<r.date)))return warnDesk('Kiểm tra thông tin bắt buộc, ngày sinh và ngày nộp.');
   if(!edit&&duplicates(meta).length&&!confirm('Có hồ sơ trùng thông tin. Xác nhận tạo lượt ứng tuyển riêng?'))return;
   return saveLive([{id:edit?r.id:0,request:id,code:edit?'edit':'create',body:{meta,day,parent:again?r.p:0,note:edit?'Cập nhật thông tin':'Ứng tuyển'}}],ids=>detail(ids[0]))
  }
 }
-function impTemplate(){excel('UV_IMP_V103',[impNames],'UV IMP')}
+function impTemplate(){excel('UV_IMP_V104',[impNames],'UV IMP')}
 async function impRequest(text){
  const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
  return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')
@@ -2683,14 +2844,15 @@ function tabs(){
 function match(){
  const search=norm($('q').value),tokens=search.split(' '),unit=$('unit').value,job=$('job').value,stage=$('stage').value,day=$('day').value;
  const idQuery=/^(hs|uv) ?([0-9]{1,8})$/.exec(search);
- const list=rows.filter(r=>(!inTrial||extraMatch(r))&&(group===0||(group===1?r.kind==='Công nhân':group===2?r.kind==='Kỹ sư':r.v&&(!day||r.iv===day)))&&
+ const list=rows.filter(r=>(!inTrial||(inArea104(r)&&extraMatch(r)))&&(group===0||(group===1?r.kind==='Công nhân':group===2?r.kind==='Kỹ sư':r.v&&(!day||r.iv===day)))&&
  (!special||(special===1?people.get(r.p).length>1:special===3?r.trail?.length:special===4?r.s===0&&r.trail.some(e=>["back","fail","withdraw"].includes(e[1])):possible.get(r.key).size>1))&&
  (!unit||r.unit===unit)&&(!job||r.job===job)&&(!stage||r.status===stage||(inTrial&&stage==='@'+bucket(r.s)))&&
  (!search||(idQuery&&!googleLive?(idQuery[1]==='hs'?r.id:r.p)===Number(idQuery[2]):tokens.every(t=>r.text.includes(t)))));
  const sort=$('order').value;
- return list.sort((a,b)=>sort==='code'?a.id-b.id:sort==='name'?collator.compare(a.name,b.name)||a.id-b.id:sort==='date'?(b.v-a.v||b.id-a.id):b.d-a.d||b.id-a.id)
+ return list.sort((a,b)=>sort==='code'?a.id-b.id:sort==='name'?collator.compare(a.name,b.name)||a.id-b.id:sort==='date'?(b.v-a.v||b.id-a.id):googleLive&&area104==='data'?b.n-a.n||b.id-a.id:b.d-a.d||b.id-a.id)
 }
 function tableRow(r){
+ if(inTrial)return row104(r);
  return '<tr data-open="'+r.id+'" class="'+(googleLive&&syncMarks.has(r.id)&&!syncMarks.get(r.id).error?'recent':'')+'"><td><button class="btnname" aria-label="Xem '+r.code+' '+esc(r.name)+'">'+avatar(r)+'<span>'+esc(r.name)+'<small>'+r.code+' · '+r.person+'</small></span></button></td>'+
  '<td data-title="Vị trí">'+esc(r.job||'Chưa chọn vị trí')+'<small>'+esc(r.unit||r.meta?.source)+'</small></td><td data-title="Ngày ứng tuyển">'+dateVN(r.date)+'<small class="smallcode">'+r.kind+'</small></td>'+
  '<td data-title="Phỏng vấn">'+(dateVN(r.iv)||'Chưa có lịch')+'</td><td data-title="Trạng thái">'+badges(r)+(googleLive?syncMark(r):'')+(inTrial&&r.trail.length?'<small>'+lastAction(r)+'</small>':'')+'</td><td><button class="open" tabindex="-1" aria-label="Chi tiết '+r.code+'">Chi tiết</button></td></tr>'
@@ -2700,7 +2862,7 @@ function render(reset=true){
  const list=match(),n=list.length,total=Math.ceil(n/perPage);
  page=Math.max(1,Math.min(page,total));const start=(page-1)*perPage,shown=list.slice(start,start+perPage);
  $('summary').innerHTML='<b>'+vn(n)+' hồ sơ</b> · '+vn(new Set(list.map(r=>r.p)).size)+(googleLive?' mã người':' người');
- $('results').innerHTML=n?'<table aria-label="Danh sách hồ sơ"><thead><tr><th>Ứng viên</th><th>Vị trí / Đơn vị</th><th>Ứng tuyển</th><th>Phỏng vấn</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+shown.map(tableRow).join('')+'</tbody></table>':'<div class="empty"><h3>Không tìm thấy hồ sơ</h3><p>Thử đổi từ khóa hoặc bỏ bớt bộ lọc.</p><button id="clearEmpty">Xóa bộ lọc</button></div>';
+ $('results').innerHTML=n?'<table aria-label="Danh sách hồ sơ"><thead><tr><th>Ứng viên</th>'+(inTrial?'<th>Liên hệ</th><th>Trình độ chuyên môn</th><th>Vị trí / Đơn vị</th>':'<th>Vị trí / Đơn vị</th><th>Ứng tuyển</th>')+'<th>Phỏng vấn</th><th>Trạng thái</th><th></th></tr></thead><tbody>'+shown.map(tableRow).join('')+'</tbody></table>':'<div class="empty"><h3>Không tìm thấy hồ sơ</h3><p>Thử đổi từ khóa hoặc bỏ bớt bộ lọc.</p><button id="clearEmpty">Xóa bộ lọc</button></div>';
  const b=(p,s,label)=>'<button aria-label="'+label+'" data-page="'+p+'" '+(p===page?'aria-current="page" ':'')+(p<1||p>total?'disabled':'')+'>'+s+'</button>';
  let pages=b(page-1,'‹','Trang trước');
  for(let i=1;i<=total;i++){
@@ -2719,12 +2881,12 @@ function detail(id,feedback=""){
  '<div class="who">'+avatar(r)+'<div><h2 id="who">'+esc(r.name)+'</h2>'+badges(r)+'</div></div>'+(inTrial?toolsFor(r):'')+(inTrial?workflow(r,feedback):'')+'<dl>'+
  [['Mã ứng viên',r.person],['Nhóm',r.kind],['Ngày sinh',dateVN(r.birth)],[googleLive?'Điện thoại':'Điện thoại mẫu',r.phone],['Đơn vị',r.unit],['Vị trí',r.job],['Ứng tuyển',dateVN(r.date)],['Phỏng vấn',dateVN(r.iv)||'Chưa có lịch']].concat(r.training?[['Ngày học VHHN',dateVN(r.training)],['Điểm danh',r.present?'Có mặt':'Chưa điểm danh']]:[],r.planned?[['Dự kiến nhận việc',dateVN(r.planned)]]:[],r.actual?[['Ngày nhận việc',dateVN(r.actual)]]:[]).map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+esc(b)+'</dd></div>').join('')+'</dl>'+
  (inTrial?timeline(r):'')+
- (other.length?'<div class="warn"><b>Trùng tên và ngày sinh</b><br>Khác mã ứng viên. Các hồ sơ được giữ riêng.<br>'+other.map(x=>'<button class="other" data-open="'+x.id+'">Xem '+x.person+' · '+x.code+' →</button>').join('')+'</div>':'')+
+ (other.length?'<div class="warn"><b>Trùng tên và ngày sinh</b><br>Khác mã ứng viên. Các hồ sơ được giữ riêng.<br>'+other.map(x=>'<button class="other" data-open="'+x.id+'">Xem '+esc(x.person)+' · '+x.code+' →</button>').join('')+'</div>':'')+
  '<h3>Lịch sử ứng tuyển · '+hist.length+' lượt</h3>'+hist.map(x=>'<button data-open="'+x.id+'" class="history '+(r===x?'now':'')+'" '+(x===r?'aria-current="true"':'')+'><span><b>'+x.code+'</b> · '+dateVN(x.date)+'<br>'+esc(x.job)+'</span>'+badges(x)+'</button>').join('')+
- '<p class="small">Lịch sử theo mã '+r.person+(googleLive?'. Theo dõi riêng từng lần ứng tuyển.</p>':'. Hồ sơ giả lập, chỉ dùng để thử.</p>');
+ '<p class="small">Lịch sử theo mã '+esc(r.person)+(googleLive?'. Theo dõi riêng từng lần ứng tuyển.</p>':'. Hồ sơ giả lập, chỉ dùng để thử.</p>');
  const dialog=$('details');if(!dialog.open)dialog.showModal();dialog.scrollTop=0;$('dismiss').focus();
 }
-function reset(g=0,stage=''){activeNav='';if(googleLive)$('sourceFilter').value='';if(inTrial)extra={};group=g;$('category').value=String(g);special=0;for(const id of ['day','q','unit','job','stage'])$(id).value='';$('stage').value=stage;$('order').value=g===3?'date':'new';tabs();render()}
+function reset(g=0,stage=''){activeNav=area104;if(googleLive)$('sourceFilter').value='';if(inTrial)extra={};group=g;$('category').value=String(g);special=0;for(const id of ['day','q','unit','job','stage'])$(id).value='';$('stage').value=stage;$('order').value=g===3?'date':'new';tabs();render()}
 function status(s,ok=false){$('connection').textContent=s;$('connection').classList.toggle('ok',ok)}
 async function refresh(){
  if(googleLive)return refreshLive();
@@ -2747,22 +2909,22 @@ async function refresh(){
   status(e.message==='different'?'Dữ liệu khác mẫu · Đang dùng bản lưu':'Chưa kết nối Supabase · Dùng bản mẫu có sẵn')
  }finally{clearTimeout(timeout);if(current===version)$('reload').disabled=false}
 }
-function view(){if(location.hash==='#v103'){location.replace($('internal103').href);return}
+function view(){if(['#v103','#v104'].includes(location.hash)){location.replace($('internal103').href);return}
  if(googleLive)return startLive();
- if(['#v99','#v100','#v101','#v102'].includes(location.hash))history.replaceState(null,'','#demo103');
- const demo=['#v98','#demo103'].includes(location.hash);
+ if(['#demo103','#v99','#v100','#v101','#v102'].includes(location.hash))history.replaceState(null,'','#demo104');
+ const demo=['#v98','#demo104'].includes(location.hash);
  clearSession();$('paper').close();$('account').close();$('inside').replaceChildren();$('entries').replaceChildren();$('sheet').replaceChildren();
  $('credentials').reset();$('authNote').textContent='';
  log=[];rows=[];byId=people=possible=null;
  $('start').hidden=demo;$('demo').hidden=!demo;$('live').hidden=!demo;
  version++;ready=false;$('details').close();$('book').close();$('reload').disabled=false;
- inTrial=location.hash==='#demo103';document.body.classList.toggle('newFlow',inTrial);switchDesk()
- document.title=demo?(inTrial?'Quy trình V103':'Hồ sơ mẫu V98')+' · THACO Chu Lai':'Tuyển dụng · THACO Chu Lai';
+ inTrial=location.hash==='#demo104';document.body.classList.toggle('newFlow',inTrial);switchDesk()
+ document.title=demo?(inTrial?'Quy trình V104':'Hồ sơ mẫu V98')+' · THACO Chu Lai':'Tuyển dụng · THACO Chu Lai';
  if(!demo){$('results').replaceChildren();return}
  {
   $('trial').hidden=$('category').hidden=!inTrial;
   $('reset').textContent=inTrial?'Xóa bộ lọc':'Đặt lại';
-  $('ver').textContent='DÙNG THỬ '+(inTrial?'V103':'V98');
+  $('ver').textContent='DÙNG THỬ '+(inTrial?'V104':'V98');
   hint.textContent=inTrial?'Dữ liệu thử nghiệm · Chỉ dùng thông tin giả lập.':originalHint;
   states.splice(0,states.length,...(inTrial?RULES.stages:originalStates));
   ready=true;vStart=performance.now();prepare(samples());
@@ -2787,7 +2949,7 @@ document.addEventListener('click',e=>{
  if(d.page){page=+d.page;render(false);$('summary').scrollIntoView({block:'start'});document.querySelector('.btnname')?.focus({preventScroll:true})}
  if(hit.id==='clearEmpty')reset();if(hit.id==='dismiss')$('details').close()
 });
-navInit();setupDesk();setupTrial();if(!googleLive)window.addEventListener('hashchange',view);view();
+navInit();setupDesk();init104();setupTrial();if(!googleLive)window.addEventListener('hashchange',view);view();
 
 })();</script>
 </body></html>
